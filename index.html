@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Social Care Project Chooser - Truly Novel Ideas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .timer {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .timer.active {
+            display: block;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: none;
+            animation: slideIn 0.5s ease-out;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .slide h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 20px 0 15px 0;
+        }
+
+        .alert-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #ff5252;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .alert-box h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .requirement-box {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .requirement-box h4 {
+            color: #856404;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .requirement-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .requirement-item::before {
+            content: "✓ ";
+            color: #ffc107;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .topic-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .topic-card h3 {
+            color: white;
+            margin: 10px 0;
+            font-size: 1.5em;
+        }
+
+        .topic-card .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .topic-card .count {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .project-card.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .project-card h4 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .project-card.selected h4 {
+            color: white;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            margin-right: 8px;
+        }
+
+        .project-card.selected .project-tag {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .gap-highlight {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .project-card.selected .gap-highlight {
+            background: rgba(255, 243, 205, 0.3);
+            border-left-color: white;
+        }
+
+        .novel-highlight {
+            background: #d4edda;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .project-card.selected .novel-highlight {
+            background: rgba(212, 237, 218, 0.3);
+            border-left-color: white;
+        }
+
+        .tools-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ddd;
+        }
+
+        .project-card.selected .tools-section {
+            border-top-color: rgba(255,255,255,0.3);
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: #e7f0ff;
+            color: #667eea;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            margin: 4px;
+            cursor: help;
+            transition: all 0.2s;
+        }
+
+        .tool-badge:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .project-card.selected .tool-badge {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .project-card.selected .tool-badge:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .tool-explanation {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.3);
+            max-width: 500px;
+            z-index: 1000;
+        }
+
+        .tool-explanation.show {
+            display: block;
+        }
+
+        .tool-explanation h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .tool-explanation .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        .mindmap-template {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .mindmap-template h3 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .mindmap-center {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 50%;
+            text-align: center;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .mindmap-branches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .mindmap-branch {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .mindmap-branch strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .presentation-note {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .presentation-note h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 10px;
+            transition: width 0.5s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Health & Social Care Project Chooser</h1>
+            <p>Truly Novel Ideas - Build Real Solutions</p>
+        </div>
+
+        <div class="timer" id="timer">
+            <div>⏱️ Time Remaining: <span id="time-display">5:00</span></div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <!-- Overlay for tool explanations -->
+        <div class="overlay" id="overlay" onclick="hideToolExplanation()"></div>
+        <div class="tool-explanation" id="tool-explanation">
+            <button class="close-btn" onclick="hideToolExplanation()">×</button>
+            <h3 id="tool-name"></h3>
+            <p id="tool-description"></p>
+            <p><strong>Best for:</strong> <span id="tool-use"></span></p>
+            <p><strong>Cost:</strong> <span id="tool-cost"></span></p>
+        </div>
+
+        <!-- Slide 1: Welcome & Requirements -->
+        <div class="slide active" id="slide-1">
+            <h2>Welcome! 👋</h2>
+            <p style="font-size: 1.2em; margin-bottom: 20px;">
+                Today you'll discover <strong>truly novel project ideas</strong> where you BUILD or CREATE something. 
+                These projects solve real problems that current solutions don't address!
+            </p>
+
+            <div class="alert-box">
+                <h3>🎯 REQUIRED DELIVERABLES</h3>
+                <p style="font-size: 1.1em; margin: 10px 0;">Every group must submit:</p>
+                <div style="margin: 15px 0; font-size: 1.1em;">
+                    <div style="margin: 10px 0;">1️⃣ <strong>Your Working Prototype or Intervention Program</strong> (something you built/created)</div>
+                    <div style="margin: 10px 0;">2️⃣ <strong>PROJECT MIND MAP</strong> - You will PRESENT this to the class!</div>
+                </div>
+                <p style="font-size: 0.95em; margin-top: 15px; opacity: 0.9;">
+                    ⚠️ Note: Simple surveys or questionnaires alone are NOT acceptable projects. You must build something tangible or implement an intervention.
+                </p>
+            </div>
+
+            <div class="requirement-box">
+                <h4>📋 Your Mind Map Must Include (You Will Present These):</h4>
+                <div class="requirement-item">Central Problem: What gap does your project fill?</div>
+                <div class="requirement-item">Target Users: Who benefits?</div>
+                <div class="requirement-item"><strong>Novel Element: What makes yours DIFFERENT?</strong></div>
+                <div class="requirement-item">Methods: How you'll build/implement</div>
+                <div class="requirement-item">Tools & Resources you'll use</div>
+                <div class="requirement-item">Timeline with milestones</div>
+                <div class="requirement-item">Success Metrics: How you'll measure it worked</div>
+                <div class="requirement-item">Challenges you might face</div>
+                <div class="requirement-item">Ethical Considerations</div>
+            </div>
+
+            <div class="navigation">
+                <div></div>
+                <button class="btn btn-primary" onclick="goToSlide(2, 180)">Choose Your Topic →</button>
+            </div>
+        </div>
+
+        <!-- Slide 2: Topic Selection -->
+        <div class="slide" id="slide-2">
+            <h2>Choose Your Area of Interest 🎯</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px;">
+                Click on a topic to see truly novel project ideas where you BUILD something:
+            </p>
+
+            <div class="topic-grid">
+                <div class="topic-card" onclick="goToTopic('mental-health')">
+                    <div class="emoji">🧠</div>
+                    <h3>Mental Health</h3>
+                    <div class="count">4 build projects</div>
+                </div>
+
+                <div class="topic-card" onclick="goToTopic('accessibility')">
+                    <div class="emoji">♿</div>
+                    <h3>Accessibility</h3>
+                    <div class="count">4 build projects</div>
+                </div>
+
+                <div class="topic-card" onclick="goToTopic('safety')">
+                    <div class="emoji">🚨</div>
+                    <h3>Safety & Prevention</h3>
+                    <div class="count">4 build projects</div>
+                </div>
+
+                <div class="topic-card" onclick="goToTopic('chronic')">
+                    <div class="emoji">💊</div>
+                    <h3>Chronic Conditions</h3>
+                    <div class="count">4 build projects</div>
+                </div>
+
+                <div class="topic-card" onclick="goToTopic('education')">
+                    <div class="emoji">📚</div>
+                    <h3>Health Education</h3>
+                    <div class="count">4 build projects</div>
+                </div>
+
+                <div class="topic-card" onclick="goToTopic('community')">
+                    <div class="emoji">🏘️</div>
+                    <h3>Community Health</h3>
+                    <div class="count">4 build projects</div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(1)">← Back</button>
+                <div></div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Mental Health Projects -->
+        <div class="slide" id="slide-mental-health">
+            <h2>🧠 Mental Health Projects</h2>
+            <button class="btn btn-secondary" style="margin-bottom: 20px;" onclick="goToSlide(2)">← Back to Topics</button>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Anonymous Peer Support Queue System</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Existing peer support requires profiles OR matches randomly with unavailable people. Students in crisis need IMMEDIATE support.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Real-time queue like customer service - matches ONLY with trained peers currently online. Completely anonymous, no accounts needed.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Firebase', event)">Firebase</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Glide', event)">Glide</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Silent Panic Button for Counseling Sessions</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Students in crisis during counseling have no discreet way to signal they feel unsafe without alarming others.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Device disguised as normal office item that sends silent text alert to admin, preventing escalation while getting help.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Arduino', event)">Arduino</span>
+                        <span class="tool-badge" onclick="showToolExplanation('WiFi Module', event)">WiFi Module</span>
+                        <span class="tool-badge" onclick="showToolExplanation('IFTTT', event)">IFTTT</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Anxiety Attack Prediction Wearable</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Anxiety apps only help AFTER an attack starts. No tools predict attacks before they happen based on physiological signs.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Wristband monitors heart rate variability, skin temperature. Alerts user 5-10 minutes before predicted attack with breathing exercise prompt.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Arduino', event)">Arduino</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Heart Rate Sensor', event)">Heart Rate Sensor</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Vibration Motor', event)">Vibration Motor</span>
+                        <span class="tool-badge" onclick="showToolExplanation('MIT App Inventor', event)">MIT App Inventor</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Therapy Homework Tracking App with Accountability Partner</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Most teens don't complete therapy homework. Existing reminders are easily ignored. No system connects patient with accountability partner.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> App where therapist assigns homework, teen picks accountability partner (friend/family), partner gets notification if homework not done, gentle check-in system.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Glide', event)">Glide</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Zapier', event)">Zapier</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="goToSlide(4)">Continue to Mind Map →</button>
+            </div>
+        </div>
+
+        <!-- Slide: Accessibility Projects -->
+        <div class="slide" id="slide-accessibility">
+            <h2>♿ Accessibility Projects</h2>
+            <button class="btn btn-secondary" style="margin-bottom: 20px;" onclick="goToSlide(2)">← Back to Topics</button>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Sensory Overload Predictor for Autistic Students</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> No tools predict sensory overload BEFORE meltdown. Current solutions only help after it starts.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Wearable tracks noise, movement, time patterns. Learns personal threshold, alerts BEFORE overload with escape route suggestions.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Arduino', event)">Arduino</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Sound Sensor', event)">Sound Sensor</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Vibration Motor', event)">Vibration Motor</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Prescription Reader for Low-Literacy Seniors</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Text-to-speech still uses medical jargon. Low-literacy seniors cannot understand even when read aloud.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Scans label, explains in 3rd-grade language with visual icons (sun=morning, moon=night, fork=with food). Audio in user's native language.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Vision API', event)">Google Vision API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('MIT App Inventor', event)">MIT App Inventor</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Canva', event)">Canva</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Color-Coded Medication Organizer for Dementia Patients</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Pill organizers assume reading ability. Dementia patients forget which day/time even with labels.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Each time slot different color + shape. Glowing LED shows which compartment to open now. Locks others to prevent double-dosing.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Arduino', event)">Arduino</span>
+                        <span class="tool-badge" onclick="showToolExplanation('LED Lights', event)">LED Lights</span>
+                        <span class="tool-badge" onclick="showToolExplanation('3D Printing', event)">3D Printing</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Emergency Info Bracelet with QR Code for Non-Verbal Individuals</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Non-verbal people in emergencies cannot communicate allergies, medications, emergency contacts. Medical ID bracelets have limited space.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> QR code bracelet links to secure page with full medical info, communication board, calming strategies. Emergency responders scan instantly.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('QR Code Generator', event)">QR Code Generator</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sites', event)">Google Sites</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Canva', event)">Canva</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="goToSlide(4)">Continue to Mind Map →</button>
+            </div>
+        </div>
+
+        <!-- Slide: Safety Projects -->
+        <div class="slide" id="slide-safety">
+            <h2>🚨 Safety & Prevention Projects</h2>
+            <button class="btn btn-secondary" style="margin-bottom: 20px;" onclick="goToSlide(2)">← Back to Topics</button>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Medication Interaction Checker for Teens</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Current checkers use prescription names and medical terms. Teens mixing OTC meds, supplements, energy drinks have no simple resource.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Uses brand names ("Advil + Red Bull"), includes supplements, instant mobile results with color-coded danger levels.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('AppSheet', event)">AppSheet</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Drug Database API', event)">Drug Database API</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Dehydration Alert System for Athletes</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Athletes ignore thirst until already dehydrated. Water tracking apps require manual input that athletes forget during practice.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Smart water bottle with weight sensor auto-tracks intake. Vibrates + app alerts coach if player hasn't drunk enough. Syncs with practice schedule.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Arduino', event)">Arduino</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Weight Sensor', event)">Weight Sensor</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Bluetooth Module', event)">Bluetooth Module</span>
+                        <span class="tool-badge" onclick="showToolExplanation('MIT App Inventor', event)">MIT App Inventor</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Concussion Assessment Game for Sports Teams</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Standard concussion tests are boring, athletes memorize answers. No tool makes baseline testing engaging or harder to fake.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Reaction-time game with changing patterns (can't memorize). Baseline at season start. Coach uses on sideline after head impact - compares to baseline instantly.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Scratch', event)">Scratch</span>
+                        <span class="tool-badge" onclick="showToolExplanation('JavaScript', event)">JavaScript</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Emergency Contact Auto-Update System</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> School emergency contacts get outdated. No system reminds families until emergency happens and contact fails.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Automated texts 2x/year with one-click verification. Tracks who hasn't responded, auto-flags for school follow-up. Prevents outdated contact disasters.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Forms', event)">Google Forms</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Twilio', event)">Twilio</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Zapier', event)">Zapier</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="goToSlide(4)">Continue to Mind Map →</button>
+            </div>
+        </div>
+
+        <!-- Slide: Chronic Conditions Projects -->
+        <div class="slide" id="slide-chronic">
+            <h2>💊 Chronic Conditions Projects</h2>
+            <button class="btn btn-secondary" style="margin-bottom: 20px;" onclick="goToSlide(2)">← Back to Topics</button>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Migraine Trigger Tracker with Weather Auto-Logging</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Migraine apps require manual entry. Users forget to log weather data, which is a major trigger most people miss.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Auto-logs barometric pressure, humidity, temperature when migraine reported. Identifies personal patterns, predicts high-risk days 24hrs ahead.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Weather API', event)">Weather API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('AppSheet', event)">AppSheet</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Tableau Public', event)">Tableau Public</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Blood Sugar Trend Alarm for Diabetic Students</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Glucose monitors alert at dangerous levels. Don't warn about TRENDS heading toward danger (e.g., steadily rising even if still "normal").
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Analyzes last 3 readings, predicts where you'll be in 30 minutes. Alerts if trend is dangerous even when current reading is okay.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Python', event)">Python</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                        <span class="tool-badge" onclick="showToolExplanation('MIT App Inventor', event)">MIT App Inventor</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Asthma Trigger Map for Your School</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Students with asthma don't know which school areas trigger attacks (mold, dust, cleaning products, perfume). Trial and error is dangerous.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Interactive school map where students mark trigger locations. Shows "risk zones" for different triggers. Suggests safer routes between classes.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Google My Maps', event)">Google My Maps</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Forms', event)">Google Forms</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sites', event)">Google Sites</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Epilepsy Seizure Alert Light System</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Teachers/students don't know how to help during seizure. Yelling for help wastes time. Calling 911 may not be needed. No instant communication system.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Button student carries. Pressed during aura (before seizure). Activates colored light outside classroom: Green=need nurse, Red=call 911. Silent, instant, clear.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Arduino', event)">Arduino</span>
+                        <span class="tool-badge" onclick="showToolExplanation('WiFi Module', event)">WiFi Module</span>
+                        <span class="tool-badge" onclick="showToolExplanation('LED Lights', event)">LED Lights</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="goToSlide(4)">Continue to Mind Map →</button>
+            </div>
+        </div>
+
+        <!-- Slide: Education Projects -->
+        <div class="slide" id="slide-education">
+            <h2>📚 Health Education Projects</h2>
+            <button class="btn btn-secondary" style="margin-bottom: 20px;" onclick="goToSlide(2)">← Back to Topics</button>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Health Misinformation Browser Extension</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Teens see health claims on social media with no quick verification. Fact-check sites are too slow, not integrated.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Extension flags common myths IN REAL-TIME as you scroll. Highlights claim, shows scientific consensus in popup with sources.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('JavaScript', event)">JavaScript</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Chrome Extension API', event)">Chrome Extension API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>CPR Practice Rhythm Game</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> CPR training is one-time. People forget proper rhythm (100-120 bpm). No engaging way to practice between certifications.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Rhythm game (like Guitar Hero) where you tap to compression beat. Uses phone accelerometer to detect if you're actually doing compressions. Tracks accuracy over time.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Scratch', event)">Scratch</span>
+                        <span class="tool-badge" onclick="showToolExplanation('JavaScript', event)">JavaScript</span>
+                        <span class="tool-badge" onclick="showToolExplanation('MIT App Inventor', event)">MIT App Inventor</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Nutrition Label Decoder for Kids</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Kids can't interpret nutrition labels. "% Daily Value" meaningless to them. Grams of sugar doesn't translate to "how much is too much?"
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Scan label with phone. Shows in kid-friendly terms: "This has sugar equal to 7 gummy bears" with visual comparison. Red/yellow/green rating.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Vision API', event)">Google Vision API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('MIT App Inventor', event)">MIT App Inventor</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Canva', event)">Canva</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Playground Injury Prevention Training Simulation</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Playground monitors get safety lectures but no practice identifying risks. They miss hazards until kid gets hurt.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Interactive simulation with playground photos. Click on all hazards within time limit. Explains why each is dangerous. Tracks improvement over practice rounds.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('PowerPoint', event)">PowerPoint</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Forms', event)">Google Forms</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Scratch', event)">Scratch</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="goToSlide(4)">Continue to Mind Map →</button>
+            </div>
+        </div>
+
+        <!-- Slide: Community Projects -->
+        <div class="slide" id="slide-community">
+            <h2>🏘️ Community Health Projects</h2>
+            <button class="btn btn-secondary" style="margin-bottom: 20px;" onclick="goToSlide(2)">← Back to Topics</button>
+
+            <div class="project-grid">
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Cultural Food Translator for Healthcare</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Dietary advice ignores cultural foods. "Low sodium" means nothing to immigrant families - which traditional dishes are okay?
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Database translating restrictions to specific cultural dishes with alternatives (e.g., "low-sodium Chinese" → which soy sauces, cooking methods, actual recipes).
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Glide', event)">Glide</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Canva', event)">Canva</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Medical Appointment Transportation Coordinator</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Seniors/disabled miss appointments due to no transportation. Hospitals have volunteer drivers but no efficient matching system. Tons of no-shows waste doctor time.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> System matches patients needing rides with volunteer drivers. Automated reminders, route optimization, confirms 24hrs before. Tracks reliability.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Forms', event)">Google Forms</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Sheets', event)">Google Sheets</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Zapier', event)">Zapier</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Twilio', event)">Twilio</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Extreme Heat Alert System for Homeless Population</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Heat warnings go to phones/TV. Homeless people miss alerts, don't know cooling center locations. Heat stroke deaths are preventable.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> When heat index hits danger level, system auto-texts known outreach workers/shelters with cooling center locations. Printable maps for distribution.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Weather API', event)">Weather API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Twilio', event)">Twilio</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Maps API', event)">Google Maps API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Zapier', event)">Zapier</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="toggleProject(this)">
+                    <span class="project-tag">BUILD</span>
+                    <h4>Multilingual Health Symptom Checker for Clinics</h4>
+                    <div class="gap-highlight">
+                        <strong>The Gap:</strong> Patients with limited English struggle to describe symptoms. Medical interpreters expensive/not always available. Leads to misdiagnosis.
+                    </div>
+                    <div class="novel-highlight">
+                        <strong>Your Innovation:</strong> Tablet-based visual symptom selector (pictures, not words). Patient points to body part + symptoms. Generates report in English for doctor with patient's native language alongside.
+                    </div>
+                    <div class="tools-section">
+                        <strong>Tools:</strong><br>
+                        <span class="tool-badge" onclick="showToolExplanation('Glide', event)">Glide</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Google Translate API', event)">Google Translate API</span>
+                        <span class="tool-badge" onclick="showToolExplanation('Canva', event)">Canva</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="goToSlide(4)">Continue to Mind Map →</button>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mind Map Template & Presentation -->
+        <div class="slide" id="slide-4">
+            <h2>🗺️ Your Mind Map: Template & Presentation</h2>
+
+            <div class="presentation-note">
+                <h4>⚠️ IMPORTANT: You Will PRESENT Your Mind Map!</h4>
+                <p style="font-size: 1.05em; line-height: 1.6;">
+                    Your mind map is not just a deliverable - it's your project pitch!<br>
+                    You will present your mind map to the class, explaining:<br>
+                    ✓ What problem you're solving<br>
+                    ✓ Why existing solutions don't work<br>
+                    ✓ What makes YOUR project novel<br>
+                    ✓ How you'll build it and measure success<br><br>
+                    <strong>Make it visual, clear, and compelling!</strong>
+                </p>
+            </div>
+
+            <div class="mindmap-template">
+                <h3>Mind Map Template</h3>
+                <p style="text-align: center; margin-bottom: 20px;">Use this structure for your project:</p>
+
+                <div class="mindmap-center">
+                    YOUR PROJECT NAME<br>
+                    (Central Circle)
+                </div>
+
+                <div class="mindmap-branches">
+                    <div class="mindmap-branch">
+                        <strong>1. CENTRAL PROBLEM</strong>
+                        What specific gap or need does your project address?
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>2. TARGET USERS</strong>
+                        Who will benefit? Be specific about age, context, needs.
+                    </div>
+
+                    <div class="mindmap-branch" style="border-left-color: #f5576c; background: #fff3f3;">
+                        <strong>3. NOVEL ELEMENT ⭐</strong>
+                        What makes YOUR project different from existing solutions?
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>4. METHODS</strong>
+                        How will you build this step-by-step?
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>5. TOOLS & RESOURCES</strong>
+                        Specific software, hardware, or resources you'll use.
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>6. TIMELINE</strong>
+                        Key milestones with dates (Week 1-2: X, Week 3-4: Y...)
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>7. SUCCESS METRICS</strong>
+                        How will you measure if it worked? Specific goals.
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>8. CHALLENGES</strong>
+                        What obstacles might you face? How to overcome?
+                    </div>
+
+                    <div class="mindmap-branch">
+                        <strong>9. ETHICS</strong>
+                        Privacy, consent, potential harm, responsible use.
+                    </div>
+                </div>
+            </div>
+
+            <h3>Tools for Creating Your Mind Map:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 20px 0;">
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    🌐 MindMeister (online, free)
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    🌐 Coggle (online, colorful)
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    🌐 Miro (online, collaborative)
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    📐 Draw.io (diagrams)
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    📐 Lucidchart (professional)
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    ✏️ Hand-drawn + scan
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    📊 PowerPoint with shapes
+                </div>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #667eea;">
+                    📱 SimpleMind app
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <h3>📅 Deadline & Submission</h3>
+                <p style="font-size: 1.1em;">
+                    <strong>Submit by [INSERT DATE]:</strong><br>
+                    • Your complete mind map (digital or scanned)<br>
+                    • Brief 2-3 sentence description of your novel approach<br>
+                    • Be prepared to PRESENT your mind map in class!
+                </p>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="goToSlide(2)">← Back to Topics</button>
+                <button class="btn btn-primary" onclick="downloadTemplate()">📥 Download Template</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        let totalSlides = 4;
+        let timerInterval;
+        let timeLeft;
+
+        const toolInfo = {
+            'Firebase': {
+                description: 'Google platform providing real-time database, authentication, and hosting for apps.',
+                use: 'Apps needing live updates, user accounts, or cloud storage',
+                cost: 'Free tier perfect for school projects'
+            },
+            'Glide': {
+                description: 'No-code platform creating beautiful mobile apps from spreadsheets.',
+                use: 'Building apps without coding',
+                cost: 'Free for basic apps'
+            },
+            'Google Sheets': {
+                description: 'Free online spreadsheet that auto-saves and can be shared.',
+                use: 'Databases, calculations, data collection',
+                cost: 'Completely free'
+            },
+            'Arduino': {
+                description: 'Small programmable circuit board controlling lights, sensors, motors.',
+                use: 'Building physical devices and prototypes',
+                cost: '$20-30 for starter kit'
+            },
+            'WiFi Module': {
+                description: 'Small chip (ESP8266) adding internet to Arduino projects.',
+                use: 'Sending data or notifications over internet',
+                cost: '$5-10'
+            },
+            'IFTTT': {
+                description: 'Free service connecting apps and devices (If This Then That).',
+                use: 'Automation and connecting services',
+                cost: 'Free tier available'
+            },
+            'Heart Rate Sensor': {
+                description: 'Electronic component measuring pulse (like fitness tracker sensor).',
+                use: 'Health monitoring, stress detection',
+                cost: '$5-15'
+            },
+            'Vibration Motor': {
+                description: 'Tiny motor creating vibration (like in phones), Arduino-controlled.',
+                use: 'Silent alerts, haptic feedback',
+                cost: '$1-3'
+            },
+            'MIT App Inventor': {
+                description: 'Block-based platform for building Android apps without typing code.',
+                use: 'Creating mobile apps for beginners',
+                cost: 'Completely free'
+            },
+            'Zapier': {
+                description: 'Service connecting apps to automate workflows.',
+                use: 'Automating tasks between apps',
+                cost: 'Free tier available'
+            },
+            'Sound Sensor': {
+                description: 'Electronic component detecting noise level.',
+                use: 'Measuring sound, detecting loud noises',
+                cost: '$2-5'
+            },
+            'Google Vision API': {
+                description: 'Google service that reads text from images (OCR) and identifies objects.',
+                use: 'Scanning text, reading labels, image recognition',
+                cost: 'Free tier for basic use'
+            },
+            'Canva': {
+                description: 'Easy online design tool for graphics, posters, presentations.',
+                use: 'Designing visuals, infographics, app mockups',
+                cost: 'Free version available'
+            },
+            'LED Lights': {
+                description: 'Small colored lights you can program with Arduino.',
+                use: 'Visual alerts, displays, indicators',
+                cost: '$5-15 for strip'
+            },
+            '3D Printing': {
+                description: 'Creates physical objects from digital designs using plastic.',
+                use: 'Custom enclosures, parts, prototypes',
+                cost: 'Free if school has printer, or use TinkerCAD + online service'
+            },
+            'QR Code Generator': {
+                description: 'Free online tool creating scannable QR codes linking to websites.',
+                use: 'Quick links to information, contactless access',
+                cost: 'Free (many websites available)'
+            },
+            'Google Sites': {
+                description: 'Free website builder from Google - very simple to use.',
+                use: 'Creating simple informational websites',
+                cost: 'Completely free'
+            },
+            'AppSheet': {
+                description: 'No-code platform turning Google Sheets into mobile apps.',
+                use: 'Building apps without coding',
+                cost: 'Free for basic apps'
+            },
+            'Drug Database API': {
+                description: 'Online database with medication interaction information.',
+                use: 'Looking up drug information programmatically',
+                cost: 'Some free options (NIH, FDA)'
+            },
+            'Weight Sensor': {
+                description: 'Electronic scale/sensor measuring weight changes.',
+                use: 'Detecting how much liquid consumed, item presence',
+                cost: '$8-20'
+            },
+            'Bluetooth Module': {
+                description: 'Small chip adding Bluetooth to Arduino for phone connection.',
+                use: 'Wirelessly sending data to phones/tablets',
+                cost: '$6-12'
+            },
+            'Scratch': {
+                description: 'Block-based coding platform for creating games and animations.',
+                use: 'Learning to code, creating interactive projects',
+                cost: 'Free'
+            },
+            'JavaScript': {
+                description: 'Programming language running in browsers to make websites interactive.',
+                use: 'Creating interactive websites and browser extensions',
+                cost: 'Free'
+            },
+            'Google Forms': {
+                description: 'Free tool for creating surveys and collecting data in spreadsheet.',
+                use: 'Surveys, data collection, sign-ups, tracking',
+                cost: 'Completely free'
+            },
+            'Twilio': {
+                description: 'Service letting your code send text messages or make calls.',
+                use: 'SMS notifications, alerts, verification codes',
+                cost: 'Free trial credits, then pay per message (cheap)'
+            },
+            'Weather API': {
+                description: 'Service providing current and historical weather data.',
+                use: 'Getting weather information automatically',
+                cost: 'Many free options (OpenWeather, WeatherAPI.com)'
+            },
+            'Tableau Public': {
+                description: 'Free data visualization tool for creating interactive charts.',
+                use: 'Professional data visualization and dashboards',
+                cost: 'Free (public version)'
+            },
+            'Python': {
+                description: 'Popular programming language that is easy to learn and powerful.',
+                use: 'Automation, data analysis, building programs',
+                cost: 'Free'
+            },
+            'Google My Maps': {
+                description: 'Create custom maps with markers, routes, and information.',
+                use: 'Mapping locations, creating interactive guides',
+                cost: 'Free'
+            },
+            'Chrome Extension API': {
+                description: 'Google tools for building extensions adding features to Chrome.',
+                use: 'Creating browser extensions',
+                cost: 'Free'
+            },
+            'PowerPoint': {
+                description: 'Presentation software that can also create interactive simulations.',
+                use: 'Presentations, interactive click-through activities',
+                cost: 'Free with Office 365 Education'
+            },
+            'Google Maps API': {
+                description: 'Service adding maps and location features to apps.',
+                use: 'Adding maps, routes, location search',
+                cost: 'Free tier available'
+            },
+            'Google Translate API': {
+                description: 'Service that automatically translates text between languages.',
+                use: 'Adding multilingual support to apps',
+                cost: 'Free tier for basic use'
+            }
+        };
+
+        function goToSlide(slideNum, timerSeconds) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            document.getElementById(`slide-${slideNum}`).classList.add('active');
+            currentSlide = slideNum;
+            
+            const progress = (slideNum / totalSlides) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+            
+            if (timerSeconds) {
+                startTimer(timerSeconds);
+            } else {
+                stopTimer();
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToTopic(topic) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            document.getElementById(`slide-${topic}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer(seconds) {
+            timeLeft = seconds;
+            document.getElementById('timer').classList.add('active');
+            updateTimerDisplay();
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            document.getElementById('timer').classList.remove('active');
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('time-display').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function toggleProject(element) {
+            element.classList.toggle('selected');
+        }
+
+        function showToolExplanation(toolName, event) {
+            event.stopPropagation();
+            
+            const info = toolInfo[toolName];
+            if (info) {
+                document.getElementById('tool-name').textContent = toolName;
+                document.getElementById('tool-description').textContent = info.description;
+                document.getElementById('tool-use').textContent = info.use;
+                document.getElementById('tool-cost').textContent = info.cost;
+                
+                document.getElementById('overlay').classList.add('show');
+                document.getElementById('tool-explanation').classList.add('show');
+            }
+        }
+
+        function hideToolExplanation() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('tool-explanation').classList.remove('show');
+        }
+
+        function downloadTemplate() {
+            let template = "HEALTH & SOCIAL CARE PROJECT MIND MAP TEMPLATE\n";
+            template += "==============================================\n\n";
+            
+            template += "PROJECT NAME: ___________________________________\n\n";
+            template += "(Draw this as a central circle in your actual mind map)\n\n";
+            
+            template += "REQUIRED BRANCHES (connect these to your central circle):\n\n";
+            
+            template += "1. CENTRAL PROBLEM\n";
+            template += "   What specific gap or need does your project address?\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "2. TARGET USERS\n";
+            template += "   Who will benefit? (age, context, specific needs)\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "3. NOVEL ELEMENT ⭐ (MOST IMPORTANT FOR PRESENTATION)\n";
+            template += "   What makes YOUR project different from existing solutions?\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "4. METHODS/APPROACH\n";
+            template += "   How will you build this step-by-step?\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "5. TOOLS & RESOURCES\n";
+            template += "   Specific software, hardware, or resources:\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "6. TIMELINE\n";
+            template += "   Week 1-2: ________________________________________\n";
+            template += "   Week 3-4: ________________________________________\n";
+            template += "   Week 5-6: ________________________________________\n";
+            template += "   Week 7-8: ________________________________________\n\n";
+            
+            template += "7. SUCCESS METRICS\n";
+            template += "   How will you measure if it worked? (specific, measurable)\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "8. POTENTIAL CHALLENGES\n";
+            template += "   What obstacles might you face? How to overcome?\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "9. ETHICAL CONSIDERATIONS\n";
+            template += "   Privacy, consent, potential harm, responsible use:\n";
+            template += "   _________________________________________________\n\n";
+            
+            template += "PRESENTATION TIPS:\n";
+            template += "• Make it visual with colors and icons\n";
+            template += "• Focus especially on explaining your NOVEL element\n";
+            template += "• Practice explaining why existing solutions don't work\n";
+            template += "• Be ready to answer questions about feasibility\n";
+            template += "• Show enthusiasm for solving this problem!\n";
+            
+            const blob = new Blob([template], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mind-map-template.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
